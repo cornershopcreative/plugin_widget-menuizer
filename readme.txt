@@ -1,8 +1,8 @@
-=== Plugin Name ===
-Contributors: drywallbmb
+=== Widget Menuizer ===
+Contributors: xavierserranoa, kenjigarland
 Tags: menus, widgets, sidebars
 Requires at least: 3.9.2
-Tested up to: 5.8
+Tested up to: 6.0
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -20,7 +20,7 @@ Upon activation, navigate to the menu management screen under *Appearance > Menu
 
 Once in your menu, you'll see a new option for "Container Element," which specifies which HTML tag is wrapped around the sidebars that are output into the menu.
 
-While running Widget Menuizer you also get the ability to define new sidebar regions right from the *Appearance > Widgets* admin screen, so you can easily create new regions just for including in your menus without having to write any custom code for your theme.
+While running Widget Menuizer you also get the ability to define new sidebar regions right from the *Appearance > Widgets* admin screen (when using WordPress prior to 5.8, or 5.8 in conjection with the Classic Widgets plugin), so you can easily create new regions just for including in your menus without having to write any custom code for your theme.
 
 Note for users of WordPress 5.8 and above: This plugin still works for injecting regions into menus, but you need to run the "Classic Widgets" plugin in order to create new Widget Areas via the admin.
 
