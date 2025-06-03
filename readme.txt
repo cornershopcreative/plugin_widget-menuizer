@@ -2,7 +2,7 @@
 Contributors: xavierserranoa, kenjigarland
 Tags: menus, widgets, sidebars
 Requires at least: 3.9.2
-Tested up to: 6.0
+Tested up to: 6.8
 Stable tag: trunk
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
