@@ -79,6 +79,9 @@ If your theme doesn't natively support showing child menu items on hover, we've 
 
 == Changelog ==
 
+= 1.1.2 =
+* Fixed a PHP warning regarding `_load_textdomain_just_in_time`.
+
 = 1.1.1 =
 * Fixed a bug that caused the Sidebars option not to appear on the Appearance > Menus screen.
 

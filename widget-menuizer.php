@@ -3,7 +3,7 @@
 Plugin Name: Widget Menuizer
 Plugin URI: http://cornershopcreative.com/code/widget-menuizer
 Description: Embed sidebar regions in your WordPress navigation menus.
-Version: 1.1.1
+Version: 1.1.2
 Author: Cornershop Creative
 Author URI: http://cornershopcreative.com
 License: GPLv2 or later
@@ -36,7 +36,7 @@ class CSHP_Widget_Menuizer {
 
 		$this->load_dependencies();
 
-		add_action( 'admin_init', array( &$this, 'admin_init' ) );
+		add_action( 'init', array( &$this, 'admin_init' ), 9 );
 		add_action( 'wp_enqueue_scripts', array( &$this, 'wp_enqueue_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( &$this, 'admin_enqueue_scripts' ) );
 		add_filter( 'wp_edit_nav_menu_walker', array( &$this, 'override_edit_nav_menu_walker' ), 99 );
@@ -54,24 +54,23 @@ class CSHP_Widget_Menuizer {
 	 */
 	private function load_dependencies() {
 		$this->require_all( __DIR__ . DIRECTORY_SEPARATOR . 'inc' );
-
-		$this->build_menu_settings();
-	}
-
-	/**
-	 * Build the admin page.
-	 */
-	private function build_menu_settings() {
-		require_once( CSHP_WM_PATH . 'views/admin/menu-settings.php' );
 	}
 
 	/**
 	 * Perform actions that need to run on admin init.
+	 *
+	 * Runs on the `init` hook because `CSHP_Settings_Page`s need to be instantiated before
+	 * `admin_init`.
 	 */
 	public function admin_init() {
+		if ( ! is_admin() ) {
+			return;
+		}
 		// Add our metabox to the nav-menus.php sidebar
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralDomain
 		add_meta_box( 'add-sidebars', __( 'Sidebars', CSHP_WM_TEXTDOMAIN ), array( &$this, 'wp_nav_menu_sidebar_meta_box' ), 'nav-menus', 'side', 'low' );
+		// Build the menu page.
+		require_once( CSHP_WM_PATH . 'views/admin/menu-settings.php' );
 	}
 
 	/**
