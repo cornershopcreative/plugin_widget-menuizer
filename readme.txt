@@ -79,6 +79,9 @@ If your theme doesn't natively support showing child menu items on hover, we've 
 
 == Changelog ==
 
+= 1.1.3 =
+* Fixed an issue in v1.1.2 that could cause fatal errors, depending on whether or not other plugins modified the load order of WordPress code files.
+
 = 1.1.2 =
 * Fixed a PHP warning regarding `_load_textdomain_just_in_time`.
 
