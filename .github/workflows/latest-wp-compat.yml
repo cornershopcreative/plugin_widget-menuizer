@@ -1,0 +1,38 @@
+# Widget Menuizer — scheduled "Tested up to" bump.
+#
+# Monthly: when a new WordPress stable is out and the Playground smoke test
+# passes against it, tests/playground/bump-tested-up-to.sh opens a PR bumping
+# "Tested up to" for human review. Can also be run by hand from the Actions tab.
+#
+# GitHub only runs scheduled workflows from the default branch, so the schedule
+# takes effect once this file is on master.
+#
+# Opening the PR with the built-in token needs "Allow GitHub Actions to create
+# and approve pull requests" enabled (org and repo Settings > Actions > General).
+# Note: PRs opened with that token do not trigger the CI workflow on their own;
+# close and reopen the PR, or run CI by hand, to get checks on it.
+
+name: Latest WP compat
+
+on:
+  schedule:
+    - cron: '0 13 1 * *'  # 1st of each month, 13:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  latest-wp-compat:
+    name: Test latest WordPress and open Tested-up-to PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Bump Tested up to (if the smoke test passes)
+        run: bash tests/playground/bump-tested-up-to.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

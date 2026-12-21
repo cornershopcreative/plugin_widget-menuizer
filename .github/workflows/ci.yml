@@ -1,0 +1,66 @@
+# Widget Menuizer — CI.
+#
+# Compatibility testing runs on WordPress Playground CLI (PHP-as-WASM + SQLite),
+# so the runner only needs Node — no PHP/MySQL services. See
+# tests/playground/run-compat.sh for the WP x PHP matrix.
+#
+# The scheduled "Tested up to" bump lives in latest-wp-compat.yml.
+#
+# NOT included in the distributed plugin zip (/.git* is export-ignored).
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compat-matrix:
+    name: WP/PHP compatibility matrix (Playground)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run compatibility matrix
+        run: bash tests/playground/run-compat.sh
+
+  plugin-check:
+    name: Plugin Check (latest WP)
+    # This plugin is hosted on wordpress.org, so the full repo-submission
+    # check set applies. Advisory for now: findings are published as an
+    # artifact so any code-quality debt stays visible, but they don't fail
+    # the job. Make findings gate once the baseline is clean.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run Plugin Check (advisory)
+        # Findings are advisory and don't fail the job. A run that never
+        # finished (no report at all) does, so a crash can't pass as clean.
+        run: |
+          set +e
+          bash tests/playground/run-compat.sh plugin-check | tee plugin-check-report.json
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ] && ! grep -q '^FILE:' plugin-check-report.json; then
+            echo "::error::Plugin Check did not run to completion (exit $rc). See the log above."
+            exit 1
+          fi
+          exit 0
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: plugin-check-report
+          path: plugin-check-report.json
