@@ -1,0 +1,19 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/",
+	"login": true,
+	"steps": [
+		{
+			"step": "defineWpConfigConsts",
+			"consts": { "WP_DEBUG": true, "WP_DISABLE_FATAL_ERROR_HANDLER": true }
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/widget-menuizer/widget-menuizer.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-content/plugins/widget-menuizer/tests/playground/smoke-test.php';"
+		}
+	]
+}
